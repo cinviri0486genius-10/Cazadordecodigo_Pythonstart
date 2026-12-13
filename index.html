@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cazador de Comandos - Python, Turtle & Pygame</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <header>
+            <h1 class="title">🐍 Cazador de Comandos: Python 💻</h1>
+            <p id="instruction-text" class="subtitle">Haz clic solo en los comandos de <strong>Python Básico</strong></p>
+            
+            <div class="hud-bar">
+                <div class="hud-box">Nivel: <span id="level-display">1</span> / 3</div>
+                <div class="hud-box">Aciertos: ⭐ <span id="score-display">0</span> / <span id="goal-display">6</span></div>
+                <div class="hud-box">Tiempo: ⏱️ <span id="time-display">65</span>s</div>
+                <button id="restart-btn" class="btn-restart">🔄 Reiniciar</button>
+            </div>
+        </header>
+
+        <main class="play-area">
+            <!-- Tablero de 9 casillas (3x3) donde aparecen instrucciones -->
+            <div id="holes-grid" class="holes-grid">
+                <div class="hole" data-index="0"><div class="block-item"></div></div>
+                <div class="hole" data-index="1"><div class="block-item"></div></div>
+                <div class="hole" data-index="2"><div class="block-item"></div></div>
+                <div class="hole" data-index="3"><div class="block-item"></div></div>
+                <div class="hole" data-index="4"><div class="block-item"></div></div>
+                <div class="hole" data-index="5"><div class="block-item"></div></div>
+                <div class="hole" data-index="6"><div class="block-item"></div></div>
+                <div class="hole" data-index="7"><div class="block-item"></div></div>
+                <div class="hole" data-index="8"><div class="block-item"></div></div>
+            </div>
+
+            <!-- Panel guía lateral -->
+            <aside class="guide-panel">
+                <div class="py-avatar">🐍</div>
+                <h2>Misión Actual</h2>
+                <div id="target-badge" class="target-badge">Python Básico</div>
+                <p id="guide-tip">Atrapa funciones, bucles y comandos fundamentales de Python.</p>
+
+                <div id="feedback-msg" class="feedback-msg">
+                    ¡Haz clic en los comandos correctos! 🚀
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modal de Nivel Completado / Tiempo Agotado -->
+    <div id="game-modal" class="modal hidden">
+        <div class="modal-content">
+            <div id="modal-emoji" class="modal-emoji">🐍🎉💻</div>
+            <h2 id="modal-title">¡Nivel Completado!</h2>
+            <p id="modal-text">¡Reconoces muy bien la sintaxis de Python!</p>
+            <button id="modal-btn" class="btn-next">Siguiente Nivel ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
